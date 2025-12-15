@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Field Notes PWA v2.9.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <h1>Field Notes <small>v2.9.0</small></h1>
+            <span id="gpsStatus" class="gps-badge">GPS...</span>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="projectInput" placeholder="Project Name" class="highlight-input">
+            <input type="text" id="noteInput" placeholder="Location Note (Required)" class="highlight-input">
+        </div>
+        
+        <div class="controls-row">
+            <button id="btnNewLocation" class="btn btn-outline">New Loc</button>
+            <div id="statusIndicator" class="status-saved">Saved ✓</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="camera-container">
+            <video id="cameraFeed" autoplay playsinline muted></video>
+            <div id="cameraFlash" class="flash-overlay"></div>
+            <div class="camera-ui">
+                <div class="sample-info">
+                    <span id="currentSampleDisplay">S001</span>
+                </div>
+                <button id="btnShutter" class="shutter-btn"></button>
+            </div>
+        </div>
+
+        <div class="sample-controls">
+            <button id="btnNextSample" class="btn btn-primary">Next Sample</button>
+            <button id="btnClearAll" class="btn btn-danger">Clear</button>
+        </div>
+
+        <div id="miniCounter">Samples: 0 • Photos: 0</div>
+        <div id="gallery" class="gallery-scroller">
+            </div>
+
+        <div class="save-area">
+            <button id="btnSave" class="btn btn-save" disabled>Close & Save to Disk</button>
+        </div>
+
+        <div class="log-area">
+            <h3>Recent Saves</h3>
+            <table id="logTable">
+                <thead>
+                    <tr><th>Project</th><th>Sample</th><th>File</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="photoModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="modalTitle">Photo</span>
+                <button id="btnCloseModal" class="btn btn-text">× Close</button>
+            </div>
+            <img id="modalImage" src="" alt="Zoom">
+            
+            <div class="modal-footer">
+                <label for="photoComment">Photo Comment:</label>
+                <input type="text" id="photoComment" placeholder="Enter comment for CSV..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <canvas id="photoCanvas" style="display:none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>

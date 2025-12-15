@@ -1,0 +1,174 @@
+/* v2.9.0: Prevent Pull-to-Refresh & Overscroll */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overscroll-behavior-y: contain; /* Chrome/Edge/Firefox */
+    background-color: #f4f4f4;
+    height: 100%;
+    color: #333;
+}
+
+header {
+    background: #fff;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+h1 { margin: 0; font-size: 1.2rem; }
+h1 small { font-size: 0.8rem; color: #666; font-weight: normal; }
+
+.gps-badge {
+    font-size: 0.75rem;
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.input-group {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+.highlight-input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.highlight-input:focus { border-color: #007bff; outline: none; }
+
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.status-saved { color: green; font-weight: bold; }
+.status-unsaved { color: #d9534f; font-weight: bold; }
+
+/* Camera */
+.camera-container {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    background: #000;
+    overflow: hidden;
+}
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.flash-overlay {
+    position: absolute; top:0; left:0; right:0; bottom:0;
+    background: #fff; opacity: 0; pointer-events: none;
+    transition: opacity 0.1s;
+}
+.camera-ui {
+    position: absolute;
+    bottom: 20px;
+    left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.sample-info {
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+.shutter-btn {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #ccc;
+}
+.shutter-btn:active { background: #ddd; transform: scale(0.95); }
+
+/* Sample Controls */
+.sample-controls {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+    background: #fff;
+}
+.btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-primary { background: #007bff; color: #fff; flex: 2; }
+.btn-outline { background: #fff; border: 2px solid #007bff; color: #007bff; }
+.btn-danger { background: #ffebeb; color: #d9534f; border: 1px solid #d9534f; }
+.btn-save { width: 100%; background: #28a745; color: #fff; font-size: 1.1rem; padding: 15px; }
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+
+/* Gallery */
+#miniCounter { padding: 5px 10px; font-size: 0.8rem; color: #555; }
+.gallery-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 5px 10px;
+    height: 75px;
+    background: #f9f9f9;
+}
+.thumb {
+    height: 65px;
+    width: 65px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    flex-shrink: 0;
+}
+
+.save-area { padding: 15px 10px; }
+
+/* Log */
+.log-area { padding: 0 10px 40px 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { border-bottom: 1px solid #eee; padding: 6px; text-align: left; }
+
+/* Modal */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); z-index: 2000;
+    display: flex; justify-content: center; align-items: center;
+}
+.hidden { display: none; }
+.modal-content { width: 95%; max-height: 95%; display: flex; flex-direction: column; }
+.modal-header { display: flex; justify-content: space-between; color: #fff; padding: 10px; }
+.btn-text { background: none; color: #fff; font-size: 1rem; }
+#modalImage { width: 100%; max-height: 70vh; object-fit: contain; background: #000; }
+
+/* v2.9.0 Modal Footer for Comment */
+.modal-footer {
+    padding: 10px;
+    background: #222;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.modal-footer label { color: #ccc; font-size: 0.8rem; }
+.modal-footer input {
+    padding: 10px;
+    border-radius: 4px;
+    border: none;
+    font-size: 1rem;
+}
